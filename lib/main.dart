@@ -1,23 +1,30 @@
-import 'package:flutter/material.dart';
-import 'package:islami_c19/ui/screens/home/home.dart';
-import 'package:islami_c19/ui/screens/splash/splash.dart';
-import 'package:islami_c19/ui/utils/app_colors.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:islami_c19/ui/screens/home/home.dart'; 
+import 'package:islami_c19/ui/modules/onboarding/onboarding_screen.dart'; 
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  final prefs = await SharedPreferences.getInstance();
+  
+  // false بنقرأ القيمة: لو شوفنا  الأونبوردنج قبل كده هترجع true، لو أول مرة هترجع 
+  final bool onboardingSeen = prefs.getBool('onboarding_seen') ?? false;
+
+  runApp(MyApp(onboardingSeen: onboardingSeen));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool onboardingSeen;
+  
+  const MyApp({super.key, required this.onboardingSeen});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-        canvasColor: AppColors.gold,
-      ),
-      home: HomeScreen(),
+      debugShowCheckedModeBanner: false,
+      home: onboardingSeen ? const HomeScreen() : const OnboardingScreen(),
     );
   }
 }
