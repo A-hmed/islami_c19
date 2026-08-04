@@ -6,6 +6,7 @@ import 'package:islami_c19/ui/utils/app_colors.dart';
 import 'package:islami_c19/ui/utils/app_strings.dart';
 import 'package:islami_c19/ui/utils/app_text_styles.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 
 class OnboardingScreen extends StatefulWidget{
@@ -176,28 +177,23 @@ class _OnboardindScreenState extends State<OnboardingScreen>{
 
                     
                   
-                    Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: 
-                      
-                      List.generate(_OnboardingPages.length, (index){
-                        return Container(
-                          margin: EdgeInsets.symmetric(horizontal: 3),
-                          child: CircleAvatar(
-                            radius: 4,
-                            backgroundColor: _currentIndex==index?
-                            AppColors.gold
-                            :AppColors.grey,
-                          ),
-                        );
-                      }),
-                    ),
-                  
+                    SmoothPageIndicator(
+                        controller: _pageController, //ربطناه بالكنترولر بتاعنا
+                        count: _OnboardingPages.length, // بيعد لوحده حسب عدد الصفحات
+                        effect: const ExpandingDotsEffect(
+                          dotHeight: 8,          
+                          dotWidth: 8,           // عرضها وهي مدورة
+                          expansionFactor: 3,    // لما تبقى بيضاويه هتبقي قد عرضها 3 مرات
+                          spacing: 6,            // المسافة بين النقط
+                          dotColor: AppColors.grey,      
+                          activeDotColor: AppColors.gold,
+                        ),
+                        ),
                   
                   TextButton (onPressed: () async{
                     if(_currentIndex<_OnboardingPages.length-1){
                     _pageController.nextPage(duration: Duration(
-                        microseconds: 300
+                        milliseconds: 300
                       ), curve: Curves.easeInOut);
                     }else{
                       final prefs = await SharedPreferences.getInstance();
